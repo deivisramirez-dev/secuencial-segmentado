@@ -1,0 +1,354 @@
+/* --- Variables --- */
+:root {
+  --bg: #1a1d23;
+  --surface: #252830;
+  --surface2: #2d323d;
+  --text: #e8eaed;
+  --text-muted: #9aa0a6;
+  --accent: #6c9ef8;
+  --accent-hover: #8bb3fa;
+  --success: #5cb85c;
+  --success-hover: #6dc76d;
+  --outline: #4a5568;
+  --border: #3d4553;
+  /* Etapas (tonos distinguibles para proyector) */
+  --stage-if: #4ecdc4;
+  --stage-id: #a78bfa;
+  --stage-ex: #f59e0b;
+  --stage-mem: #ef4444;
+  --stage-wb: #22c55e;
+  /* Instrucciones (paleta distinta por instrucción) */
+  --inst-0: #6c9ef8;
+  --inst-1: #f472b6;
+  --inst-2: #a78bfa;
+  --inst-3: #34d399;
+  --inst-4: #fbbf24;
+  --inst-5: #fb923c;
+  --inst-6: #38bdf8;
+  --inst-7: #c084fc;
+  --cell-size: 36px;
+  --font-sans: 'Segoe UI', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* --- Header --- */
+.header {
+  background: var(--surface);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.header h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+.subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- Main layout --- */
+.main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* --- Instrucciones --- */
+.instructions-panel h2 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+}
+.instruction-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.inst-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+.inst-chip .stage-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* --- Controles --- */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--border);
+}
+.btn-success {
+  background: var(--success);
+  color: #fff;
+}
+.btn-success:hover:not(:disabled) {
+  background: var(--success-hover);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--outline);
+}
+.btn-outline:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+.cycle-indicator {
+  margin-left: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.cycle-indicator strong {
+  color: var(--accent);
+}
+
+/* --- Comparación (dos paneles) --- */
+.comparison {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+@media (max-width: 900px) {
+  .comparison {
+    grid-template-columns: 1fr;
+  }
+}
+.view-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+.view-panel h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+}
+.panel-desc {
+  margin: 0 0 1rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.diagram {
+  min-height: 180px;
+  overflow-x: auto;
+}
+
+/* --- Diagrama secuencial (barras por instrucción) --- */
+.sequential-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.seq-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.seq-label {
+  min-width: 3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.seq-timeline {
+  display: flex;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.seq-cell {
+  width: var(--cell-size);
+  min-width: var(--cell-size);
+  height: 28px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.seq-cell.empty {
+  background: var(--surface2);
+  color: var(--text-muted);
+}
+
+/* --- Diagrama pipeline (grid etapas × ciclos) --- */
+.pipeline-grid {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 0.5rem;
+}
+.pipeline-row {
+  display: flex;
+  gap: 2px;
+  align-items: stretch;
+}
+.pipeline-stage-label {
+  width: 42px;
+  min-width: 42px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface2);
+  border-radius: 4px;
+  color: var(--text-muted);
+}
+.pipeline-cells {
+  display: flex;
+  gap: 2px;
+}
+.pipe-cell {
+  width: var(--cell-size);
+  min-width: var(--cell-size);
+  height: 32px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-shadow: 0 1px 1px rgba(0,0,0,0.3);
+}
+.pipe-cell.empty {
+  background: var(--surface2);
+  color: transparent;
+}
+
+/* Colores por instrucción (clases) */
+.inst-0 { background: var(--inst-0); }
+.inst-1 { background: var(--inst-1); }
+.inst-2 { background: var(--inst-2); }
+.inst-3 { background: var(--inst-3); }
+.inst-4 { background: var(--inst-4); }
+.inst-5 { background: var(--inst-5); }
+.inst-6 { background: var(--inst-6); }
+.inst-7 { background: var(--inst-7); }
+
+/* --- Resumen --- */
+.summary h2 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  color: var(--text-muted);
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.summary-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.summary-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.summary-card.sequential-total .summary-value { color: var(--stage-mem); }
+.summary-card.pipelined-total .summary-value { color: var(--stage-wb); }
+
+.time-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 1rem;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface2);
+  border-radius: 6px;
+  border-left: 3px solid var(--accent);
+}
+
+/* --- Leyenda etapas --- */
+.legend h4 {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+.legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+}
+.legend-item i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+.stage-if { background: var(--stage-if); }
+.stage-id { background: var(--stage-id); }
+.stage-ex { background: var(--stage-ex); }
+.stage-mem { background: var(--stage-mem); }
+.stage-wb { background: var(--stage-wb); }

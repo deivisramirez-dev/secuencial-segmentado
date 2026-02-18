@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secuencial vs Segmentado — Estructura de Computadores</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Procesador secuencial vs segmentado (pipeline)</h1>
+    <p class="subtitle">Simulador visual para Estructura de Computadores</p>
+  </header>
+
+  <main class="main">
+    <section class="instructions-panel">
+      <h2>Instrucciones del programa</h2>
+      <div id="instruction-list" class="instruction-list"></div>
+    </section>
+
+    <section class="controls">
+      <button type="button" id="btn-prev" class="btn btn-secondary" title="Ciclo anterior">← Anterior</button>
+      <button type="button" id="btn-next" class="btn btn-primary" title="Siguiente ciclo">Siguiente ciclo →</button>
+      <button type="button" id="btn-play" class="btn btn-success" title="Reproducir">▶ Play</button>
+      <button type="button" id="btn-reset" class="btn btn-outline" title="Reiniciar">↺ Reiniciar</button>
+      <span class="cycle-indicator">Ciclo: <strong id="current-cycle">0</strong></span>
+    </section>
+
+    <section class="comparison">
+      <article class="view-panel sequential-panel">
+        <h3>Procesador secuencial</h3>
+        <p class="panel-desc">Cada instrucción completa todas las etapas antes de que empiece la siguiente.</p>
+        <div id="sequential-diagram" class="diagram"></div>
+      </article>
+      <article class="view-panel pipelined-panel">
+        <h3>Procesador segmentado (pipeline)</h3>
+        <p class="panel-desc">Varias instrucciones están en distintas etapas al mismo tiempo.</p>
+        <div id="pipelined-diagram" class="diagram"></div>
+      </article>
+    </section>
+
+    <section class="summary">
+      <h2>Resumen</h2>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-label">Ciclos transcurridos</span>
+          <span id="summary-cycles" class="summary-value">0</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Instrucciones completadas</span>
+          <span id="summary-completed" class="summary-value">0</span>
+        </div>
+        <div class="summary-card sequential-total">
+          <span class="summary-label">Ciclos totales (secuencial)</span>
+          <span id="summary-seq-total" class="summary-value">—</span>
+        </div>
+        <div class="summary-card pipelined-total">
+          <span class="summary-label">Ciclos totales (segmentado)</span>
+          <span id="summary-pipe-total" class="summary-value">—</span>
+        </div>
+      </div>
+      <p class="time-note">Si el periodo de reloj <em>T</em> es igual en ambos, el <strong>tiempo de ejecución</strong> es <em>ciclos × T</em>. El segmentado hace el mismo trabajo en menos ciclos, luego en <strong>menos tiempo</strong>.</p>
+      <div class="legend">
+        <h4>Etapas del pipeline</h4>
+        <div class="legend-items">
+          <span class="legend-item"><i class="stage-if"></i> IF (Fetch)</span>
+          <span class="legend-item"><i class="stage-id"></i> ID (Decode)</span>
+          <span class="legend-item"><i class="stage-ex"></i> EX (Execute)</span>
+          <span class="legend-item"><i class="stage-mem"></i> MEM</span>
+          <span class="legend-item"><i class="stage-wb"></i> WB (Write Back)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
